@@ -21,8 +21,14 @@ RUN --mount=type=cache,target=/root/.m2 mvn -B -q -DskipTests package \
  && java -Djarmode=tools -jar applications/app-service/target/app.jar extract --layers --launcher --destination /workspace/extracted
 
 # ---------- Runtime stage ----------
-FROM eclipse-temurin:25-jre
-RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends curl \
+FROM eclipse-temurin:25-jre AS jre
+# Copy only the JVM, not the source image's unrelated system tools.
+FROM debian:trixie-slim
+ENV JAVA_HOME=/opt/java/openjdk
+ENV PATH="${JAVA_HOME}/bin:${PATH}" LANG=C.UTF-8
+COPY --from=jre /opt/java/openjdk /opt/java/openjdk
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends curl ca-certificates fontconfig libstdc++6 zlib1g libfreetype6 \
+ && java -version \
  && rm -rf /var/lib/apt/lists/* \
  && groupadd --system app && useradd --system --gid app --no-create-home app
 WORKDIR /app
