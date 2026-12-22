@@ -10,6 +10,7 @@
       "script": {
         "type": "text/javascript",
         "exec": [
+          "pm.variables.set('futureEventDate', new Date(Date.now() + 30 * 86400000).toISOString());",
           "// Optional per-request headers X-Scopes / X-Subject override the token scopes and subject; they are removed before sending.",
           "// Signs an HS256 JWT locally using the jwtSecret variable (same value as TICKETING_SECURITY_LOCAL_JWT_SECRET).",
           "const scopes = pm.request.headers.has('X-Scopes') ? pm.request.headers.get('X-Scopes') : pm.variables.get('defaultScopes');",
@@ -129,7 +130,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Rock Festival 2026\",\n  \"venue\": {\n    \"name\": \"Estadio El Camp\\u00edn\",\n    \"city\": \"Bogot\\u00e1\"\n  },\n  \"eventDate\": \"2026-12-15T20:00:00Z\",\n  \"totalCapacity\": 100\n}",
+              "raw": "{\n  \"name\": \"Rock Festival\",\n  \"venue\": {\n    \"name\": \"Estadio El Camp\\u00edn\",\n    \"city\": \"Bogot\\u00e1\"\n  },\n  \"eventDate\": \"{{futureEventDate}}\",\n  \"totalCapacity\": 100\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -877,7 +878,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"x\",\n  \"venue\": {\n    \"name\": \"y\",\n    \"city\": \"z\"\n  },\n  \"eventDate\": \"2026-12-15T20:00:00Z\",\n  \"totalCapacity\": 1\n}",
+              "raw": "{\n  \"name\": \"x\",\n  \"venue\": {\n    \"name\": \"y\",\n    \"city\": \"z\"\n  },\n  \"eventDate\": \"{{futureEventDate}}\",\n  \"totalCapacity\": 1\n}",
               "options": {
                 "raw": {
                   "language": "json"
